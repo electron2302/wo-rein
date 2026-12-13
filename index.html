@@ -1,10 +1,10 @@
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>wo-rein.de</title>
-<meta name="claude:search" content="wo-rein.de — die parodistische Online-Investmentberatung. Drei Risikoprofile, drei Empfehlungen: „Ich hab keine Ahnung“ bekommt FTSE All World, YOLO bekommt ein zufälliges Asset mit Deadpan-Begründung, und die Herde („Ich bin ein Schaf“) wird noch beraten. Satire, keine Anlageberatung.">
-
+<!doctype html>
+<html lang="de">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wo-rein.de</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap">
-</head>
 
 <style>
 :root{
@@ -19,7 +19,7 @@
   --display:'Anton',Impact,'Arial Narrow',sans-serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
-  /* Layout: einspaltiger Beratungsbogen, max 640px, Urkunde als Antwortpanel */
+  /* Layout: einspaltiger Beratungsbogen, max 680px, Urkunde als Antwortpanel */
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#15171b;
@@ -43,9 +43,10 @@
 }
 
 *{box-sizing:border-box}
+html{color-scheme:light}
 body{
   margin:0;
-  padding-block:env(safe-area-inset-top,0px) 3rem;
+  padding-block:calc(env(safe-area-inset-top,0px) + 3rem) 3rem;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   background:var(--paper);
@@ -54,43 +55,14 @@ body{
 }
 .wrap{max-width:680px;margin-inline:auto}
 
-/* Tickerleiste */
-.ticker{
-  border-bottom:1px solid var(--line);
-  overflow:hidden;
-  padding-block:.45rem;
-  font:11px/1 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-  white-space:nowrap;
-}
-.ticker-track{display:inline-block;animation:ticker 40s linear infinite}
-.ticker-track span{margin-inline:1.4em}
-.ticker-track .up{color:var(--teal)}
-.ticker-track .down{color:var(--red)}
-@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* Kopf + Held */
-header{padding-top:2.2rem}
-.masthead{
-  font:11px/1 var(--mono);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-  display:flex;
-  justify-content:space-between;
-  gap:1rem;
-  flex-wrap:wrap;
-}
+/* Held */
 h1{
   font-family:var(--display);
   font-weight:400;
   font-size:clamp(4.2rem,17vw,9.5rem);
   line-height:.95;
   letter-spacing:.01em;
-  margin:1.6rem 0 .8rem;
+  margin:0 0 .8rem;
   text-wrap:balance;
 }
 h1 em{font-style:normal;color:var(--red)}
@@ -109,7 +81,7 @@ fieldset{
   color:var(--ink);
   background:var(--card);
   border:1px solid var(--line);
-  padding:.9rem 1rem .8rem;
+  padding:.9rem 1rem .95rem;
   cursor:pointer;
   min-width:0;
   width:100%;
@@ -121,18 +93,17 @@ fieldset{
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--teal);
-  margin-bottom:.5rem;
+  margin-bottom:.2rem;
+}
+.opt .emoji{
+  display:block;
+  font-size:2.6rem;
+  line-height:1.15;
 }
 .opt .name{
   display:block;
   font-weight:600;
   font-size:1.05rem;
-}
-.opt .sub{
-  display:block;
-  font-size:.82rem;
-  color:var(--ink-soft);
-  margin-top:.25rem;
 }
 .opt:hover:not(:disabled),
 .opt:focus-visible{
@@ -147,7 +118,7 @@ fieldset{
   margin-top:1.6rem;
   border:1px solid var(--line);
   background:var(--card);
-  padding:1.5rem 1.4rem 1.3rem;
+  padding:1.5rem 1.4rem 1.4rem;
   position:relative;
 }
 .verdict[hidden]{display:none}
@@ -184,23 +155,6 @@ fieldset{
   margin:1rem 0 0;
   max-width:36em;
 }
-.meta{
-  display:flex;
-  gap:1.6rem;
-  flex-wrap:wrap;
-  margin-top:1.2rem;
-  padding-top:.9rem;
-  border-top:1px dashed var(--line);
-  font:12px/1.4 var(--mono);
-  color:var(--ink-soft);
-}
-.recount{
-  margin-top:.9rem;
-  font:11px/1 var(--mono);
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-}
 
 footer{
   margin-top:3.2rem;
@@ -212,36 +166,29 @@ footer{
 }
 footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 </style>
+</head>
 
-<header class="wrap">
-  <div class="masthead">
-    <span>wo-rein.de</span>
-    <span>beratungsbogen nr. 12 &middot; unentgeltlich &middot; endg&uuml;ltig</span>
-  </div>
-</header>
-
-<div class="ticker wrap" aria-hidden="true"><div class="ticker-track" id="tickertrack"></div></div>
-
+<body>
 <main class="wrap">
   <h1>WO REIN<em>?</em></h1>
-  <p class="lede">Riesiges Fragenbudget, drei Risikoprofile, immer eine Empfehlung. Genau wie richtige Beratung &mdash; nur ohne die zw&ouml;lf Seiten Dokumentation danach.</p>
+  <p class="lede">Riesiges Fragenbudget, drei Risikoprofile, immer eine Empfehlung. Genau wie richtige Beratung &mdash; nur ohne die zwölf Seiten Dokumentation danach.</p>
 
   <fieldset>
-    <legend hidden>Risikoprofil w&auml;hlen</legend>
+    <legend hidden>Risikoprofil wählen</legend>
     <button class="opt" id="opt-ahnung" type="button">
-      <span class="klass">Risikoklasse 1</span>
+      <span class="klass">Risikoklasse</span>
+      <span class="emoji">👵</span>
       <span class="name">Ich hab keine Ahnung</span>
-      <span class="sub">Anstrengung: gering. Ergebnis: das richtige.</span>
     </button>
     <button class="opt" id="opt-yolo" type="button">
-      <span class="klass">Risikoklasse 5</span>
+      <span class="klass">Risikoklasse</span>
+      <span class="emoji">🚀</span>
       <span class="name">YOLO</span>
-      <span class="sub">Empfehlung wird gew&uuml;rfelt. Konfidenz hoch.</span>
     </button>
     <button class="opt" id="opt-schaf" type="button" disabled>
-      <span class="klass">Risikoklasse: Herde</span>
+      <span class="klass">Risikoklasse</span>
+      <span class="emoji">🐑</span>
       <span class="name">Ich bin ein Schaf</span>
-      <span class="sub">Bald. Die Herde l&auml;uft noch.</span>
     </button>
   </fieldset>
 
@@ -252,85 +199,56 @@ footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-
       <div class="answer" id="v-answer"></div>
     </div>
     <p class="reason" id="v-reason" hidden></p>
-    <div class="meta">
-      <span id="v-konfidenz"></span>
-      <span id="v-fuehrung"></span>
-    </div>
   </section>
 
   <footer>
-    <span class="brand">wo-rein.de &middot; est. 2026</span><br>
+    <span class="brand">wo-rein.de · est. 2026</span><br>
     Alles hier ist Satire und entsteht auf eigenes Risiko. Wir schulden dir weder Geld noch einen Beratungsnachweis. Impressum folgt auf den Seiten, auf die es folgen muss.
   </footer>
 </main>
 
 <script>
-const STANDIG = [
-  {answer:'FTSE All World. Fertig.', reason:'Zwei Worte, ein Fonds, null Meetings. Die Antwort bleibt korrekt &ndash; unabh&auml;ngig von Marktlage, Mondphase und Gruppe.'},
+const SOLID = [
+  {answer:'FTSE All World. Fertig.', reason:'Zwei Worte, ein Fonds, null Meetings. Die Antwort bleibt korrekt – unabhängig von Marktlage, Mondphase und Gruppe.'},
   {answer:'70/30 Welt/Anleihen. Fertig.', reason:'Die Relation aus dem Podcast. Funktioniert auch, wenn du nur gefragt hast, um zu fragen.'}
 ];
 
 const YOLO = [
-  {answer:'Bitcoin', reason:'Der Chart geht seit 15 Jahren nach rechts oben. Unregelm&auml;&szlig;ig, aber nach rechts oben.'},
-  {answer:'Nvidia', reason:'Verkauft Schaufeln im Goldrausch. Mittlerweile geh&ouml;rt sie auch der Fluss.'},
-  {answer:'Physisches Silber', reason:'Der Squeeze kommt. T&auml;glich gezeigt seit 2011.'},
+  {answer:'Bitcoin', reason:'Der Chart geht seit 15 Jahren nach rechts oben. Unregelmäßig, aber nach rechts oben.'},
+  {answer:'Nvidia', reason:'Verkauft Schaufeln im Goldrausch. Mittlerweile gehört sie auch der Fluss.'},
+  {answer:'Physisches Silber', reason:'Der Squeeze kommt. Täglich angekündigt seit 2011.'},
   {answer:'Seltene Erden 3x', reason:'Steigt seit zwei Tagen. Zwei Tage sind immerhin ein Trend.'},
-  {answer:'VW Stammaktien', reason:'Halten, bis der Vorstand aufh&ouml;rt zu schweigen. Also: halten.'},
+  {answer:'VW Stammaktien', reason:'Halten, bis der Vorstand aufhört zu schweigen. Also: halten.'},
   {answer:'Kaffee-Futures', reason:'Du trinkst doch schon ohne Empfehlung drei am Tag. Jetzt mit Hebel.'},
-  {answer:'SpaceX Puts', reason:'Firma ist nicht b&ouml;rsennotiert. Macht die Sache entspannter.'},
+  {answer:'SpaceX Puts', reason:'Firma ist nicht börsennotiert. Macht die Sache entspannter.'},
   {answer:'Alphabet', reason:'Stand letzte Woche mal -10%. Leute im Internet waren aufgeregt. Das ist Momentum.'},
-  {answer:'Dein Broker pers&ouml;nlich', reason:'Er verdient an der Empfehlung, hier nicht. Darum geht&rsquo;s ja, genau deshalb.'}
-];
-
-const TICK = [
-  ['AHNUNG','up','+0,0%'],
-  ['KONFIDENZ','up','+100,0%'],
-  ['HERDE','down','wartet'],
-  ['FTSE ALL WORLD','up','wieder richtig'],
-  ['YOLO-SALDO','down','volatil'],
-  ['ANLEIHEN','up','so wie besprochen']
+  {answer:'Dein Broker persönlich', reason:'Er verdient an der Empfehlung, hier nicht. Darum geht’s ja, genau deshalb.'}
 ];
 
 const $ = id => document.getElementById(id);
 const verdict = $('verdict');
-const answered = {yolo:null};
-const tally = {counts:0, hits:0};
+const lastYolo = {answer:null};
 
-// Ticker bauen (zweimal f&uuml;r die Endlosschleife)
-$('tickertrack').append(...[0,1].flatMap(() =>
-  TICK.map(([name, dir, val]) => {
-    const s = document.createElement('span');
-    s.append(name + ' ');
-    const v = document.createElement('b');
-    v.className = dir;
-    v.textContent = dir === 'up' ? '▲ ' + val : dir === 'down' ? '▼ ' + val : '● ' + val;
-    s.append(v);
-    return s;
-  })
-));
-
-function show(eyebrow, pick, kind){
+function show(eyebrow, pick){
   $('v-eyebrow').textContent = eyebrow;
-  $('v-answer').innerHTML = pick.answer;
-  const r = $('v-reason');
-  if (pick.reason){ r.innerHTML = pick.reason; r.hidden = false; } else r.hidden = true;
-  const konf = kind === 'yolo' ? (61 + Math.floor(Math.random() * 37)) + ',' + Math.floor(Math.random()*10) + '%' : '100%';
-  $('v-konfidenz').textContent = 'Konfidenz: ' + konf;
-  tally.counts++;
-  $('v-fuehrung').textContent = 'F&uuml;hrung: ' + (kind === 'ahnung' ? 'vorbildlich' : 'risikobewusst' ) + ' &middot; Fragen beantwortet: ' + tally.counts + ' &middot; falsche Antworten: 0';
+  $('v-answer').textContent = pick.answer;
+  $('v-reason').textContent = pick.reason;
+  $('v-reason').hidden = false;
   verdict.hidden = false;
-  verdict.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  verdict.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
 $('opt-ahnung').addEventListener('click', () => {
-  show('Empfehlung der Beratung (Risikoklasse 1)', STANDIG[Math.floor(Math.random()*2)], 'ahnung');
+  show('Empfehlung der Beratung · Risikoklasse 👵', SOLID[Math.floor(Math.random()*2)]);
 });
 
 $('opt-yolo').addEventListener('click', () => {
-  let pick, next = answered.yolo;
+  let pick;
   do pick = YOLO[Math.floor(Math.random()*YOLO.length)];
-  while (next && pick.answer === next);
-  answered.yolo = pick.answer;
-  show('Empfehlung (Risikoklasse 5, gew&uuml;rfelt frisch)', pick, 'yolo');
+  while (lastYolo.answer && pick.answer === lastYolo.answer);
+  lastYolo.answer = pick.answer;
+  show('Empfehlung · Risikoklasse 🚀 (frisch gewürfelt)', pick);
 });
 </script>
+</body>
+</html>
