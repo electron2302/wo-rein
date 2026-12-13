@@ -4,6 +4,7 @@
 Verbrauch: marktgefluester/*/episode.mp3 -> transcripts/*.txt
 Überspringt Episoden, deren Transkript schon existiert.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -12,6 +13,16 @@ from faster_whisper import WhisperModel
 AUDIO_DIR = Path.cwd() / "marktgefluester"
 OUT_DIR = Path.cwd() / "transcripts"
 MODEL_SIZE = sys.argv[1] if len(sys.argv) > 1 else "medium"
+
+
+def claim(out: Path) -> bool:
+    """Atomisches Lockfile: verhindert, dass zwei Worker dieselbe Episode ziehen."""
+    try:
+        fd = os.open(str(out.with_suffix(".lock")), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+        return True
+    except FileExistsError:
+        return False
 
 
 def main():
@@ -23,16 +34,19 @@ def main():
 
     for i, mp3 in enumerate(episodes, 1):
         out = OUT_DIR / (mp3.parent.name + ".txt")
-        if out.exists():
+        if out.exists() or not claim(out):
             continue
-        segments, info = model.transcribe(
-            str(mp3), language="de", beam_size=1, vad_filter=True,
-        )
-        print(f"[{i}/{total}] {mp3.parent.name} …", flush=True)
-        with open(out, "w") as f:
-            for seg in segments:
-                f.write(f"[{seg.start:7.1f}] {seg.text.lstrip()}\n")
-        print(f"  ok ({info.duration/60:.0f} min Audio)", flush=True)
+        try:
+            segments, info = model.transcribe(
+                str(mp3), language="de", beam_size=1, vad_filter=True,
+            )
+            print(f"[{i}/{total}] {mp3.parent.name} …", flush=True)
+            with open(out, "w") as f:
+                for seg in segments:
+                    f.write(f"[{seg.start:7.1f}] {seg.text.lstrip()}\n")
+            print(f"  ok ({info.duration/60:.0f} min Audio)", flush=True)
+        finally:
+            out.with_suffix(".lock").unlink(missing_ok=True)
 
     print("fertig", flush=True)
 
