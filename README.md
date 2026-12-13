@@ -12,9 +12,9 @@ Eine parodistische Online-Investmentberatung. Drei Risikoprofile, drei Empfehlun
 
 Die Seite inszeniert sich als tote-seriöser Beratungsbogen. Je nach „Risikoprofil“ fällt die Antwort anders aus:
 
-- **Risikoklasse 👵 „Ich hab keine Ahnung“** — bekommt immer die richtige Antwort: *FTSE All World* oder *70/30 Welt/Anleihen*, Konfidenz 100 %, falsche Antworten: 0.
-- **Risikoklasse 🚀 „YOLO“** — bekommt einen gewürfelten Meme-Vorschlag (Bitcoin, Nvidia, physisches Silber, Seltene Erden 3x, VW Stamm, Kaffee-Futures, SpaceX Puts …) mit Deadpan-Begründung.
-- **Risikoklasse 🐑 „Ich bin ein Schaf“** — (noch in Arbeit) bekommt die Herde als Antwort: einmal täglich eine ganz billige Reddit-Sentiment-Analyse.
+- **Risikoklasse 🌱🐢 „Ich hab keine Ahnung“** — bekommt immer die richtige Antwort: *70/30 All-World/Emerging Markets*, die Dauerantwort des Podcasts. Konfidenz 100 %, falsche Antworten: 0.
+- **Risikoklasse 🚀🎲 „YOLO“** — bekommt einen gewürfelten Meme-Vorschlag (Bitcoin, Nvidia, physisches Silber, Seltene Erden 3x, VW Stamm, Kaffee-Futures, SpaceX Puts …) mit Deadpan-Begründung.
+- **Risikoklasse 🐑👥 „Ich bin ein Schaf“** — (noch in Arbeit) bekommt die Herde als Antwort: einmal täglich eine ganz billige Reddit-Sentiment-Analyse.
 
 Über jeder Empfehlung landet konsequent der Stempel „Keine Anlageberatung“ — der Witz schützt sich selbst.
 

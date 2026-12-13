@@ -177,17 +177,17 @@ footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-
     <legend hidden>Risikoprofil wählen</legend>
     <button class="opt" id="opt-ahnung" type="button">
       <span class="klass">Risikoklasse</span>
-      <span class="emoji">👵</span>
+      <span class="emoji">🌱🐢</span>
       <span class="name">Ich hab keine Ahnung</span>
     </button>
     <button class="opt" id="opt-yolo" type="button">
       <span class="klass">Risikoklasse</span>
-      <span class="emoji">🚀</span>
+      <span class="emoji">🚀🎲</span>
       <span class="name">YOLO</span>
     </button>
     <button class="opt" id="opt-schaf" type="button" disabled>
       <span class="klass">Risikoklasse</span>
-      <span class="emoji">🐑</span>
+      <span class="emoji">🐑👥</span>
       <span class="name">Ich bin ein Schaf</span>
     </button>
   </fieldset>
@@ -236,7 +236,7 @@ function show(eyebrow, pick){
 }
 
 $('opt-ahnung').addEventListener('click', () => {
-  show('Empfehlung der Beratung · Risikoklasse 👵', SOLID);
+  show('Empfehlung der Beratung · Risikoklasse 🌱🐢', SOLID);
 });
 
 $('opt-yolo').addEventListener('click', () => {
@@ -244,7 +244,7 @@ $('opt-yolo').addEventListener('click', () => {
   do pick = YOLO[Math.floor(Math.random()*YOLO.length)];
   while (lastYolo.answer && pick.answer === lastYolo.answer);
   lastYolo.answer = pick.answer;
-  show('Empfehlung · Risikoklasse 🚀 (frisch gewürfelt)', pick);
+  show('Empfehlung · Risikoklasse 🚀🎲 (frisch gewürfelt)', pick);
 });
 </script>
 </body>
