@@ -208,10 +208,7 @@ footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-
 </main>
 
 <script>
-const SOLID = [
-  {answer:'FTSE All World. Fertig.', reason:'Zwei Worte, ein Fonds, null Meetings. Die Antwort bleibt korrekt – unabhängig von Marktlage, Mondphase und Gruppe.'},
-  {answer:'70/30 Welt/Anleihen. Fertig.', reason:'Die Relation aus dem Podcast. Funktioniert auch, wenn du nur gefragt hast, um zu fragen.'}
-];
+const SOLID = {answer:'70/30 All-World/Emerging Markets. Fertig.', reason:'Die Dauerantwort des Podcasts. 70 Teile Welt, 30 Teile EM, null Meetings.'};
 
 const YOLO = [
   {answer:'Bitcoin', reason:'Der Chart geht seit 15 Jahren nach rechts oben. Unregelmäßig, aber nach rechts oben.'},
@@ -239,7 +236,7 @@ function show(eyebrow, pick){
 }
 
 $('opt-ahnung').addEventListener('click', () => {
-  show('Empfehlung der Beratung · Risikoklasse 👵', SOLID[Math.floor(Math.random()*2)]);
+  show('Empfehlung der Beratung · Risikoklasse 👵', SOLID);
 });
 
 $('opt-yolo').addEventListener('click', () => {
