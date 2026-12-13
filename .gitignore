@@ -1,4 +1,7 @@
 marktgefluester/
 transcripts/
-*.venv/
+analysis/
+*.venv*/
+venv*/
 __pycache__/
+scripts/
