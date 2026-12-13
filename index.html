@@ -176,6 +176,63 @@ footer{
   max-width:40em;
 }
 footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+footer .imp-link{
+  color:var(--ink-soft);
+  background:none;
+  border:0;
+  padding:0;
+  font:inherit;
+  text-decoration:underline;
+  cursor:pointer;
+}
+footer .imp-link:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* Impressum-Dialog */
+dialog.impressum{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:inherit;
+  padding:1.6rem 1.6rem 1.4rem;
+  max-width:34rem;
+  width:calc(100% - 32px);
+  margin:auto;
+}
+dialog.impressum::backdrop{
+  background:rgba(10,11,13,.55);
+  backdrop-filter:blur(2px);
+}
+dialog.impressum h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:1.8rem;
+  margin:0 0 1rem;
+}
+dialog.impressum p{
+  margin:0 0 .8rem;
+  font-size:.88rem;
+}
+dialog.impressum .addr{
+  font-family:var(--mono);
+  font-size:.82rem;
+  white-space:pre-line;
+}
+dialog.impressum .todo{
+  color:var(--red);
+  font-size:.78rem;
+}
+dialog.impressum .close{
+  margin-top:1rem;
+  font:600 .85rem var(--body);
+  color:var(--ink);
+  background:none;
+  border:1px solid var(--line);
+  padding:.5rem .9rem;
+  cursor:pointer;
+}
+dialog.impressum .close:hover,
+dialog.impressum .close:focus-visible{border-color:var(--ink)}
+dialog.impressum .close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 </head>
 
@@ -214,9 +271,22 @@ footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-
 
   <footer>
     <span class="brand">wo-rein.de · est. 2026</span><br>
-    Alles hier ist Satire und entsteht auf eigenes Risiko. Wir schulden dir weder Geld noch einen Beratungsnachweis. Impressum folgt auf den Seiten, auf die es folgen muss.
+    Alles hier ist Satire und entsteht auf eigenes Risiko. Wir schulden dir weder Geld noch einen Beratungsnachweis.
+    <button class="imp-link" id="imp-open" type="button">Impressum</button>
   </footer>
 </main>
+
+<dialog class="impressum" id="imp-dialog">
+  <h2>Impressum</h2>
+  <p class="todo">⚠ Platzhalter — hier müssen deine echten Angaben rein (Pflicht in Deutschland):</p>
+  <p class="addr" id="imp-addr">Simon [Nachname]
+[Straße Hausnummer]
+[PLZ Ort]
+E-Mail: [mail@wo-rein.de]</p>
+  <p>Verantwortlich für den Inhalt dieser Seite: s. o.</p>
+  <p>Diese Seite ist Satire und enthält keine Anlageberatung. Alle „Empfehlungen“ dienen der Unterhaltung.</p>
+  <button class="close" id="imp-close" type="button">Schließen</button>
+</dialog>
 
 <script>
 const SOLID = {answer:'70/30 All-World/Emerging Markets. Fertig.', reason:'Die Dauerantwort des Podcasts. 70 Teile Welt, 30 Teile EM, null Meetings.'};
@@ -236,6 +306,14 @@ const YOLO = [
 const $ = id => document.getElementById(id);
 const verdict = $('verdict');
 const lastYolo = {answer:null};
+
+// Impressum-Dialog
+const impDialog = $('imp-dialog');
+$('imp-open').addEventListener('click', () => impDialog.showModal());
+$('imp-close').addEventListener('click', () => impDialog.close());
+impDialog.addEventListener('click', e => {
+  if (e.target === impDialog) impDialog.close();
+});
 
 function show(eyebrow, pick){
   $('v-eyebrow').textContent = eyebrow;
