@@ -1,0 +1,4 @@
+# Build-Context minimal halten: nur die Site geht rein
+*
+!index.html
+!nginx.conf
