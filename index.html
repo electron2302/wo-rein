@@ -166,6 +166,69 @@ fieldset{
   margin:1rem 0 0;
   max-width:36em;
 }
+.cite{
+  margin:.5rem 0 0;
+  font:.72rem/1.5 var(--mono);
+  color:var(--ink-soft);
+}
+.cite[hidden]{display:none}
+
+/* Testimonial-Laufband */
+.ta{
+  margin-top:3.4rem;
+  border-top:1px solid var(--line);
+  padding-top:1.4rem;
+}
+.ta-viewport{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+.ta-track{
+  display:flex;
+  width:max-content;
+  animation:ta-slide var(--ta-dur,30s) linear infinite;
+}
+.ta-viewport:hover .ta-track{animation-play-state:paused}
+@keyframes ta-slide{
+  to{transform:translateX(-50%)}
+}
+.ta-set{
+  display:flex;
+  gap:.8rem;
+  padding-right:.8rem;
+}
+.ta-card{
+  flex:none;
+  width:min(340px,80vw);
+  margin:0;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:1rem 1.2rem 1.05rem;
+}
+.ta-card .klass{
+  display:block;
+  font:10px/1 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:.5rem;
+}
+.ta-card blockquote{
+  margin:0;
+  font-size:1.06rem;
+  line-height:1.5;
+}
+.ta-card .attr{
+  display:block;
+  margin-top:.7rem;
+  font:.72rem/1.5 var(--mono);
+  color:var(--ink-soft);
+}
+@media (prefers-reduced-motion: reduce){
+  .ta-track{animation:none}
+  .ta-viewport{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
+}
 
 footer{
   margin-top:3.2rem;
@@ -267,6 +330,34 @@ dialog.impressum .close:focus-visible{outline:2px solid var(--red);outline-offse
       <div class="answer" id="v-answer"></div>
     </div>
     <p class="reason" id="v-reason" hidden></p>
+    <p class="cite" id="v-cite" hidden></p>
+  </section>
+
+  <section class="ta" id="testimonials" aria-label="Belege aus dem Marktgeflüster-Podcast">
+    <div class="ta-viewport">
+      <div class="ta-track" id="ta-track">
+        <div class="ta-set">
+          <figure class="ta-card">
+            <span class="klass">Beleg · Origin-Story</span>
+            <blockquote>„Tommy bei uns im Team hatte mal die Idee gehabt. Er wollte worein.de ins Leben werfen&hellip; wo du halt einfach nur einen Button hast.&ldquo;</blockquote>
+            <span class="attr">Marktgeflüster · Folge 86 · Live von Tomorrowland · @ 49:53</span>
+          </figure>
+          <figure class="ta-card">
+            <span class="klass">Beleg · Amtliche Feststellung</span>
+            <blockquote>„wo-rein.de ist url not found.&ldquo;<br>„Ich glaube, bevor der Podcast endet, muss ich mir wirklich mal wo-rein.de registrieren.&ldquo;</blockquote>
+            <span class="attr">Marktgeflüster · Folge 89 · @ 4:32</span>
+          </figure>
+          <figure class="ta-card">
+            <span class="klass">Parodie · Leider nicht erfunden</span>
+            <blockquote>„Habe 500&nbsp;&euro; und ein gutes Gef&uuml;hl. Wo rein? Antworten ohne Hebel werden ignoriert.&ldquo;</blockquote>
+            <span class="attr">u/justWoReinThings · r/Finanzen · t&auml;glich neu (jede*r andere)</span>
+          </figure>
+        </div>
+        <div class="ta-set" aria-hidden="true">
+          <figure class="ta-card">…</figure> <!-- Duplikat wird per JS eingesetzt -->
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -300,7 +391,10 @@ const YOLO = [
   {answer:'Kaffee-Futures', reason:'Du trinkst doch schon ohne Empfehlung drei am Tag. Jetzt mit Hebel.'},
   {answer:'SpaceX Puts', reason:'Firma ist nicht börsennotiert. Macht die Sache entspannter.'},
   {answer:'Alphabet', reason:'Stand letzte Woche mal -10%. Leute im Internet waren aufgeregt. Das ist Momentum.'},
-  {answer:'Dein Broker persönlich', reason:'Er verdient an der Empfehlung, hier nicht. Darum geht’s ja, genau deshalb.'}
+  {answer:'Dein Broker persönlich', reason:'Er verdient an der Empfehlung, hier nicht. Darum geht’s ja, genau deshalb.'},
+  {answer:'Heiliger Amombo', reason:'Der zweifach gehebelte S&P 500 von Amundi. Läuft im Podcast nur noch unter „der Heilige“ — wenn ein ETF heilig gesprochen ist, braucht es keine Kursanalyse.', cite:'Beleg: Folge 125 @ 37:34 — wird „nur noch der Heilige genannt“'},
+  {answer:'Göttlicher Glo-Mumbo', reason:'Der zweifach gehebelte MSCI World, auch er heiliggesprochen. Einfach „All in Glomumbo, zweifach gehebelter MSI World“ sagen und fertig.', cite:'Beleg: Folge 182 @ 0:14 — „All in Glomumbo, zweifach gehebelter MSI World“'},
+  {answer:'1000er-Hebel Orangensaft', reason:'Der Klassiker der hausinternen Beratung. „Orangensaft kann eigentlich nix schiefgehen“ — statistisch einwandfrei bei Produkten, die es nicht gibt.', cite:'Beleg: Folge 158 @ 10:48 — „Orangensaft kann eigentlich nix schiefgehen“'}
 ];
 
 const $ = id => document.getElementById(id);
@@ -319,6 +413,8 @@ function show(eyebrow, pick){
   $('v-eyebrow').textContent = eyebrow;
   $('v-answer').textContent = pick.answer;
   $('v-reason').textContent = pick.reason;
+  $('v-cite').textContent = pick.cite || '';
+  $('v-cite').hidden = !pick.cite;
   $('v-reason').hidden = false;
   verdict.hidden = false;
   verdict.scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -335,6 +431,14 @@ $('opt-yolo').addEventListener('click', () => {
   lastYolo.answer = pick.answer;
   show('Risikoklasse 🚀🎲 (frisch gewürfelt)', pick);
 });
+
+// Beleg-Laufband: Kettenschleife aus zwei identischen Karten-Sätzen, gleitet dauerhaft nach links
+const taTrack = $('ta-track');
+const taSets = taTrack.querySelectorAll('.ta-set');
+taSets[1].innerHTML = taSets[0].innerHTML; // nahtlose Schleife
+// Dauer aus echter Bahnbreite ableiten (~38 px/s), damit die Geschwindigkeit überall gleich wirkt
+taTrack.style.setProperty('--ta-dur',
+  ((taTrack.scrollWidth / 2) / 38).toFixed(1) + 's');
 </script>
 </body>
 </html>
