@@ -7,9 +7,27 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/favicon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap">
-
 <style>
+@font-face{
+  font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;
+  src:url(/fonts/Anton-400-latin.woff2) format('woff2');
+}
+@font-face{
+  font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;
+  src:url(/fonts/IBMPlexSans-400-latin.woff2) format('woff2');
+}
+@font-face{
+  font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;
+  src:url(/fonts/IBMPlexSans-600-latin.woff2) format('woff2');
+}
+@font-face{
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;
+  src:url(/fonts/IBMPlexMono-400-latin.woff2) format('woff2');
+}
+@font-face{
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;
+  src:url(/fonts/IBMPlexMono-700-latin.woff2) format('woff2');
+}
 :root{
   --paper:#f1f2ee;
   --ink:#17191d;
@@ -254,6 +272,47 @@ footer .imp-link{
 footer .imp-link:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Impressum-Dialog */
+dialog.datenschutz{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:inherit;
+  padding:1.6rem 1.6rem 1.4rem;
+  max-width:34rem;
+  width:calc(100% - 32px);
+  margin:auto;
+}
+dialog.datenschutz::backdrop{
+  background:rgba(10,11,13,.55);
+  backdrop-filter:blur(2px);
+}
+dialog.datenschutz h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:1.8rem;
+  margin:0 0 1rem;
+}
+dialog.datenschutz p{
+  margin:0 0 .8rem;
+  font-size:.88rem;
+}
+dialog.datenschutz .addr{
+  font-family:var(--mono);
+  font-size:.82rem;
+  white-space:pre-line;
+}
+dialog.datenschutz .close{
+  margin-top:1rem;
+  font:600 .85rem var(--body);
+  color:var(--ink);
+  background:none;
+  border:1px solid var(--line);
+  padding:.5rem .9rem;
+  cursor:pointer;
+}
+dialog.datenschutz .close:hover,
+dialog.datenschutz .close:focus-visible{border-color:var(--ink)}
+dialog.datenschutz .close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 dialog.impressum{
   border:1px solid var(--line);
   background:var(--card);
@@ -366,9 +425,23 @@ dialog.impressum .close:focus-visible{outline:2px solid var(--red);outline-offse
   <footer>
     <span class="brand">wo-rein.de · est. 2026</span><br>
     Alles hier ist Satire und entsteht auf eigenes Risiko. Geschuldet wird hier nichts: kein Geld, kein Beratungsnachweis, keine Empfehlung.
-    <button class="imp-link" id="imp-open" type="button">Impressum</button>
+    <button class="imp-link" id="imp-open" type="button">Impressum</button> ·
+    <button class="imp-link" id="dp-open" type="button">Datenschutz</button>
   </footer>
 </main>
+
+<dialog class="datenschutz" id="dp-dialog">
+  <h2>Datenschutz</h2>
+  <p class="addr">Simon Arndt
+Kolpingstraße 5
+82239 Alling
+Deutschland
+E-Mail: technikon23@gmail.com</p>
+  <p>Diese Seite sammelt nichts: keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbehinweise, keine eingebetteten Inhalte von Dritten. Es gibt keine Anmeldung, kein Formular und keine Speicherung sonstiger Daten auf Client-Seite.</p>
+  <p>Beim Aufruf verarbeitet der Webserver technisch unvermeidliche Server-Logdaten (z. B. IP-Adresse, Datum/Uhrzeit, abgerufene Seite, Browsertyp). Rechtsgrundlage ist unser berechtigtes Interesse an einem stabilen, sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Logs liegen auf einem in Deutschland betriebenen eigenen Server und werden regelmäßig rotiert und nach spätestens 7 Tagen gelöscht. Eine Übertragung an Dritte findet nicht statt; Schriften und alle Assets werden lokal ausgeliefert.</p>
+  <p>Du hast jederzeit Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art. 15 ff. DSGVO). Eine Nachricht an die oben genannte E-Mail genügt. Zudem steht dir ein Beschwerderecht bei einer Aufsichtsbehörde zu.</p>
+  <button class="close" id="dp-close" type="button">Schließen</button>
+</dialog>
 
 <dialog class="impressum" id="imp-dialog">
   <h2>Impressum</h2>
@@ -411,6 +484,14 @@ $('imp-open').addEventListener('click', () => impDialog.showModal());
 $('imp-close').addEventListener('click', () => impDialog.close());
 impDialog.addEventListener('click', e => {
   if (e.target === impDialog) impDialog.close();
+});
+
+// Datenschutz-Dialog
+const dpDialog = $('dp-dialog');
+$('dp-open').addEventListener('click', () => dpDialog.showModal());
+$('dp-close').addEventListener('click', () => dpDialog.close());
+dpDialog.addEventListener('click', e => {
+  if (e.target === dpDialog) dpDialog.close();
 });
 
 function show(eyebrow, pick){
