@@ -64,7 +64,7 @@
 }
 
 *{box-sizing:border-box}
-html{color-scheme:light}
+html{color-scheme:light;overflow-x:clip} /* 100vw zählt die Scrollbar mit, ohne Clip gäbe es horizontalen X-Overflow */
 body{
   margin:0;
   padding-block:calc(env(safe-area-inset-top,0px) + 3rem) 3rem;
@@ -75,6 +75,17 @@ body{
   font:15px/1.6 var(--body);
 }
 .wrap{max-width:680px;margin-inline:auto}
+
+/* Footer bleibt unten, auch auf hohen Screens: main füllt die sichbare Höhe,
+   margin-top:auto schiebt den Footer nach unten */
+main.wrap{
+  min-height:calc(100vh - env(safe-area-inset-top,0px) - 6rem); /* Fallback: body padding oben+unten */
+  display:flex;
+  flex-direction:column;
+}
+@supports (height: 100svh){
+  main.wrap{min-height:calc(100svh - env(safe-area-inset-top,0px) - 6rem)}
+}
 
 /* Held */
 h1{
@@ -197,6 +208,7 @@ fieldset{
 /* Testimonial-Laufband */
 .ta{
   margin-top:3.4rem;
+  margin-bottom:3.2rem; /* Mindestabstand zum (unten klebenden) Footer */
   border-top:1px solid var(--line);
   padding-top:1.4rem;
 }
@@ -252,12 +264,18 @@ fieldset{
 }
 
 footer{
-  margin-top:3.2rem;
+  margin-top:auto; /* klebt unten, wenn der Inhalt kürzer als der Screen ist */
+  /* Volle Breite (Desktop): aus .wrap ausbrechen, Trennlinie von Rand zu Rand.
+     .wrap sitzt im 16px-gepolsterten body, daher landen beide negativen Ränder bei -16px */
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  /* Inhalt startet und bricht wie der Rest der Seite (an .wrap ausgerichtet) */
+  padding-left:max(16px, calc(50vw - 340px));
+  padding-right:max(16px, calc(50vw - 340px));
   padding-top:1.1rem;
   border-top:1px solid var(--line);
   font-size:.78rem;
   color:var(--ink-soft);
-  max-width:40em;
 }
 footer .brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 footer .imp-link{
@@ -461,14 +479,14 @@ Telefon: +49 15678 310238</p>
 </dialog>
 
 <script>
-const SOLID = {answer:'70/30 All-World/Emerging Markets. Fertig.', reason:'Die Dauerantwort des Podcasts. 70 Teile Welt, 30 Teile EM, null Meetings.'};
+const SOLID = {answer:'70/30 MSCI World/Emerging Markets.', reason:'Die Dauerantwort: breit diversifiziert, kostengünstig, langfristig solide. Und wenn du dich nicht mit zwei ETFs beschäftigen willst, nimmst du halt 100% ACWI.', cite:'Beleg: Folge 023 @ 18:38 — „ein langfristiger ACWI oder 70 30 Sparplan [ist] eine sinnvolle Sache” · Folge 010 @ 39:27 — „zwei ETFs … Emerging Markets und MSCI World”'};
 
 const YOLO = [
-  {answer:'Heiliger Amombo', reason:'Der zweifach gehebelte S&P 500 von Amundi. Läuft im Podcast nur noch unter „der Heilige” — wenn ein ETF heilig gesprochen ist, braucht es keine Kursanalyse.', cite:'Beleg: Folge 125 @ 37:34 — wird „nur noch der Heilige genannt”'},
-  {answer:'Göttlicher Glo-Mumbo', reason:'Der zweifach gehebelte MSCI World, auch er heiliggesprochen. Einfach „All in Glomumbo, zweifach gehebelter MSI World” sagen und fertig.', cite:'Beleg: Folge 182 @ 0:14 — „All in Glomumbo, zweifach gehebelter MSI World”'},
-  {answer:'1000er-Hebel Orangensaft', reason:'Der Klassiker der hausinternen Beratung. „Orangensaft kann eigentlich nix schiefgehen” — statistisch einwandfrei bei Produkten, die es nicht gibt. Und ist kein Zocken, sondern Beteiligung am globalen Risikotransfer.', cite:'Beleg: Folge 158 @ 10:48 — „Orangensaft kann eigentlich nix schiefgehen” · Folge 218 @ 21:58 — „kein Zocken, du beteiligst dich am globalen Risikotransfer”'},
-  {answer:'100-jährige Österreicherin', reason:'Die ewige Dauerwette der Rückblenden: 100 Jahre Laufzeit. Da reicht es nicht, dass die Zinsen gesenkt werden — da musst du das Money-Printing glauben. Also die 2120er.', cite:'Beleg: Folge 66 @ 28:53 — „100-jährige Österreicher, da kannst du richtig gut verdienen” · Folge 124 @ 24:43 — „du sagst auch die 100-jährige Österreicher”'},
-  {answer:'Invers-Cramer-ETF', reason:'Systematisch genau das Gegenteil von dem, was er macht. Der beste Kontraindikator am Markt, mit Betriebsnummer.', cite:'Beleg: Folge 003 @ 7:04 — „du musst immer ein invers Kramer machen”'}
+  {answer:'Heiliger Amumbo', reason:'Der zweifach gehebelte MSCI USA von Amundi. Läuft im Podcast nur noch unter „der Heilige” — wenn ein ETF heilig gesprochen ist, braucht es einen Grund.', cite:'Beleg: Folge 103 @ 44:29 — „der Amundi ETF Leveraged MSCI USA Daily” · Folge 125 @ 37:34 — wird „nur noch der Heilige genannt”'},
+  {answer:'Göttlicher Glo-Mumbo', reason:'Der zweifach gehebelte MSCI World, heiliggesprochen, und dank Marktgeflüster am Markt.', cite:'Beleg: Folge 182 @ 0:14 — „All in Glomumbo, zweifach gehebelter MSI World” · Folge 169 @ 12:47 — „Göttlicher Glumumbo, bitte, bitte” · Folge 169 @ 0:08 — „Marktgeflüster hat’s erschaffen”'},
+  {answer:'1000er-Hebel Orangensaft', reason:'Der Klassiker der hausinternen Beratung. „Orangensaft kann eigentlich nix schiefgehen”, das ist kein Zocken, sondern Beteiligung am globalen Risikotransfer.', cite:'Beleg: Folge 158 @ 10:42 — „Orangensaft kann eigentlich nix schiefgehen” · Folge 218 @ 21:58 — „das ist kein Zocken … du beteiligst dich hier am globalen Risikotransfer”'},
+  {answer:'100-jährige Österreicherin', reason:'100 Jahre Laufzeit. Für den großen Gewinn reichen fallende Zinsen nicht — da musst du das Money-Printing glauben. Also die 2117er.', cite:'Beleg: Folge 066 @ 28:53 — „100-jährige Österreicher, da kannst du richtig gut verdienen” · Folge 066 @ 29:15 — „2117, läuft die glaube ich aus?” · Folge 124 @ 24:41 — „du sagst auch die 100-jährige Österreicher”'},
+  {answer:'Invers-Cramer-ETF', reason:'Der beste Kontraindikator am Markt', cite:'Beleg: Folge 003 @ 7:04 — „du musst immer ein invers Kramer machen” · Folge 031 @ 0:11 — „der Invers Kramer ETF ist endlich da” · Folge 215 @ 25:36 — „Jim Cramer ist wieder der beste Kontraindikator”'}
 ];
 
 const $ = id => document.getElementById(id);
